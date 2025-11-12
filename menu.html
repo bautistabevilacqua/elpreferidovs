@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Menú · El Preferido</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body{margin:0;background:#c09b8c;color:#1b110f;font-family:'Inter',sans-serif;line-height:1.6}
+    header{background:#c09b8c;border-bottom:1px solid rgba(0,0,0,.1);position:sticky;top:0}
+    nav{max-width:1200px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between}
+    nav a{color:#1b110f;text-decoration:none;margin:0 10px;font-weight:600}
+    nav a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin:auto;padding:40px 20px}
+    h1,h2{font-family:'Playfair Display',serif;text-align:center}
+    .menu{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+    .col h3{font-family:'Playfair Display',serif;border-bottom:1px solid #1b110f;padding-bottom:4px}
+    .item{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dotted rgba(0,0,0,.2)}
+    .item:last-child{border:none}
+    footer{background:#0f0b0a;color:white;padding:30px 20px;margin-top:30px;text-align:center}
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <div style="font-family:'Playfair Display';font-size:26px;font-weight:700">El Preferido</div>
+    <div>
+      <a href="index.html">Inicio</a>
+      <a href="historia.html">Nuestra historia</a>
+      <a href="menu.html">Ver menú</a>
+    </div>
+  </nav>
+</header>
+
+<section class="wrap">
+  <h1>Menú</h1>
+  <div class="menu">
+    <div class="col">
+      <h3>Platos pequeños</h3>
+      <div class="item"><span>Gildas 4u - Aceituna, anchoa y pimientos</span><span>$15.900</span></div>
+      <div class="item"><span>Plato de anchoas y boquerones</span><span>$15.900</span></div>
+      <div class="item"><span>Muhammara - pasta de pimientos y almendras</span><span>$9.400</span></div>
+      <div class="item"><span>Burrata con pesto de albahaca</span><span>$17.300</span></div>
+      <div class="item"><span>Fainá con provolone</span><span>$8.600</span></div>
+      <h3 style="margin-top:20px">Charcutería artesanal</h3>
+      <div class="item"><span>Chacarero</span><span>$10.700</span></div>
+      <div class="item"><span>Sobrasada</span><span>$14.200</span></div>
+      <div class="item"><span>Jamón crudo con ajíes en vinagre</span><span>$31.000</span></div>
+      <div class="item"><span>Plato de embutidos</span><span>$14.200</span></div>
+      <h3 style="margin-top:20px">Quesos</h3>
+      <div class="item"><span>Mozzarella de búfala</span><span>$16.800</span></div>
+      <div class="item"><span>Queso Buthet - Cabra y vaca</span><span>$14.200</span></div>
+      <div class="item"><span>Queso Persille - Azul de cabra</span><span>$16.000</span></div>
+      <div class="item"><span>Queso Lincoln</span><span>$13.300</span></div>
+      <div class="item"><span>Plato de quesos (3 variedades)</span><span>$28.800</span></div>
+    </div>
+    <div class="col">
+      <h3>Clásicos</h3>
+      <div class="item"><span>Milanesa de bife de chorizo</span><span>$41.300</span></div>
+      <div class="item"><span>Milanesa napolitana</span><span>$51.200</span></div>
+      <div class="item"><span>Milanesa de pollo</span><span>$36.300</span></div>
+      <div class="item"><span>Pollo al horno con hierbas</span><span>$37.800</span></div>
+      <div class="item"><span>Churrasquito de cerdo</span><span>$41.700</span></div>
+      <div class="item"><span>Bife Angus</span><span>$52.300</span></div>
+      <div class="item"><span>Trucha al horno con limón y hierbas</span><span>$42.700</span></div>
+      <div class="item"><span>Canelones de ricota y espinaca</span><span>$23.500</span></div>
+      <div class="item"><span>Puré de zapallo y carne</span><span>$35.000</span></div>
+      <h3 style="margin-top:20px">Guarniciones</h3>
+      <div class="item"><span>Pimientos asados</span><span>$11.200</span></div>
+      <div class="item"><span>Papa frita</span><span>$10.200</span></div>
+      <div class="item"><span>Ensalada de verdes</span><span>$8.000</span></div>
+      <h3 style="margin-top:20px">Postres</h3>
+      <div class="item"><span>Flan casero de huevos</span><span>$15.200</span></div>
+      <div class="item"><span>Panqueques con dulce de leche</span><span>$15.700</span></div>
+      <div class="item"><span>Peras al vino tinto con chantilly</span><span>$6.300</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 El Preferido · Palermo
+</footer>
+</body>
+</html>

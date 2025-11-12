@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>El Preferido · Palermo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body{margin:0;background:#c09b8c;color:#1b110f;font-family:'Inter',sans-serif;line-height:1.6}
+    h1,h2{font-family:'Playfair Display',serif}
+    header{background:#c09b8c;border-bottom:1px solid rgba(0,0,0,.1);position:sticky;top:0}
+    nav{max-width:1200px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between}
+    nav a{color:#1b110f;text-decoration:none;margin:0 10px;font-weight:600}
+    nav a:hover{text-decoration:underline}
+    .btn{background:#0f0b0a;color:white;padding:10px 16px;border-radius:50px}
+    .wrap{max-width:1200px;margin:auto;padding:40px 20px}
+    img{max-width:100%;border-radius:20px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    footer{background:#0f0b0a;color:white;padding:30px 20px;margin-top:30px;text-align:center}
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <div style="font-family:'Playfair Display';font-size:26px;font-weight:700">El Preferido</div>
+    <div>
+      <a href="index.html">Inicio</a>
+      <a href="historia.html">Nuestra historia</a>
+      <a href="menu.html" class="btn">Ver menú</a>
+      <a href="#reservas" class="btn">Reservas</a>
+    </div>
+  </nav>
+</header>
+
+<section class="wrap">
+  <div class="grid2">
+    <div>
+      <h1>El Preferido</h1>
+      <p>Se encuentra en la cuadra en la que vivió Borges toda su infancia... Un bodegón porteño con alma de almacén y cocina de producto.</p>
+      <p><b>Desde 1952 · Palermo</b></p>
+      <p>Decoración cuidada, ambiente cálido y platos tradicionales con un toque contemporáneo.</p>
+    </div>
+    <img src="img1.png" alt="El Preferido fachada">
+  </div>
+
+  <h2 style="margin-top:50px;text-align:center">Nuestros especiales…</h2>
+  <div class="grid2" style="margin-top:20px">
+    <img src="img2.png" alt="Milanesa">
+    <img src="img3.png" alt="Platos">
+    <img src="img7.png" alt="Milanesa">
+    <img src="img10.png" alt="Platos">
+  </div>
+  <h3> El Preferido gano premio Michelin 2025</h3>
+  <h4>Si buscas un restaurante con historia tienes que pasarte por El Preferido de Palermo, que abrió sus puertas en 1952 como un humilde bodegón. El concurrido local, en un icónico edificio rosado (data de 1885) que hoy está llevado por el propietario de la parrilla Don Julio, a solo una cuadra, conserva el carácter de antaño tras una intensa labor de restauración (suelos de época, espejos, coloridos botes con encurtidos...), actualizando la propuesta culinaria con una carta tradicional que respeta el ADN porteño de esta antigua casa-almacén.</h4>
+</section>
+<section id="reservas" class="reservas">
+  <h2 style="text-align:center; font-family:'Playfair Display'; margin-bottom:20px;">Reservas</h2>
+  <p style="text-align:center; max-width:700px; margin:0 auto 30px;">Completá el siguiente formulario y te confirmaremos tu reserva por correo o WhatsApp.</p>
+
+  <form action="mailto:tucorreo@ejemplo.com" method="post" enctype="text/plain">
+    <div class="full">
+      <label>Nombre</label>
+      <input type="text" name="Nombre" required>
+    </div>
+
+    <div>
+      <label>Fecha</label>
+      <input type="date" name="Fecha" required>
+    </div>
+
+    <div>
+      <label>Hora</label>
+      <input type="time" name="Hora" required>
+    </div>
+
+    <div>
+      <label>Cantidad de personas</label>
+      <input type="number" name="Personas" min="1" max="12" required>
+    </div>
+
+    <div>
+      <label>Sector</label>
+      <select name="Sector" required>
+        <option value="" selected disabled>Elegí una opción</option>
+        <option>Interior</option>
+        <option>Exterior</option>
+        <option>Indistinto</option>
+      </select>
+    </div>
+
+    <div class="full">
+      <label>Contacto (email o WhatsApp)</label>
+      <input type="text" name="Contacto">
+    </div>
+
+    <div class="full">
+      <label>Notas</label>
+      <textarea name="Notas" placeholder="Aclaraciones: silla de bebé, aniversario, etc."></textarea>
+    </div>
+
+    <div class="full" style="text-align:center;">
+      <button type="submit">Enviar reserva</button>
+    </div>
+  </form>
+</section>
+
+<footer>
+  © 2025 El Preferido · Palermo · Av. Jorge Luis Borges 2108
+</footer>
+</body>
+</html>

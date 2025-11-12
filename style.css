@@ -1,0 +1,197 @@
+:root{
+  --bg:#c09b8c;        /* fondo general */
+  --panel:#e6c0ae;     /* paneles / tarjetas */
+  --ink:#1b110f;       /* texto principal */
+  --ink-soft:#4b3934;  /* texto secundario */
+  --dark:#0f0b0a;      /* botones / footer */
+  --radius:20px;
+  --shadow:0 10px 25px rgba(0,0,0,.12);
+  --max:1200px;
+}
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; background:var(--bg); color:var(--ink); }
+body{
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+h1,h2,h3{ font-family:"Playfair Display", Georgia, serif; margin:0 0 .4em; }
+p{ margin:.5em 0; }
+a{ color:inherit; text-decoration:none; }
+
+/* =========================
+   Header / Nav
+   ========================= */
+header{
+  background:var(--bg);
+  border-bottom:1px solid rgba(0,0,0,.12);
+  position:sticky; top:0; z-index:10;
+  backdrop-filter:saturate(115%) blur(4px);
+}
+nav{
+  max-width:var(--max); margin:auto;
+  padding:14px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.brand{ font-family:"Playfair Display", Georgia, serif; font-weight:700; font-size:26px; }
+nav a{ font-weight:600; padding:10px 12px; border-radius:999px; }
+nav a:hover{ background:rgba(255,255,255,.22); }
+.btn{
+  background:var(--dark); color:#fff;
+  padding:10px 16px; border-radius:999px;
+  box-shadow:var(--shadow);
+}
+.btn:hover{ filter:brightness(.95); }
+
+/* =========================
+   Layout
+   ========================= */
+.wrap{ max-width:var(--max); margin:auto; padding:40px 20px; }
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+
+/* Panel suave para textos destacados (opcional) */
+.panel{
+  background:var(--panel);
+  padding:26px; border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+/* =========================
+   Imágenes
+   ========================= */
+img{
+  max-width:100%;
+  height:auto;
+  display:block;
+  border-radius:var(--radius);
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+/* 👉 Mantener la imagen del HERO libre (primer .grid2) */
+/* 👉 Uniformar solo los grids de galería que vienen después */
+.wrap .grid2 + .grid2 img,
+.wrap .grid2 + .grid2 + .grid2 img{
+  height:320px;          /* todas iguales */
+  object-fit:cover;      /* recorta sin deformar */
+  border-radius:18px;
+  box-shadow:0 8px 18px rgba(0,0,0,.10);
+}
+
+/* Título centrado */
+.section-title{
+  font-size:32px;
+  text-align:center;
+  margin:10px 0 18px;
+  color:var(--ink);
+}
+
+/* Subtítulos del texto Michelin */
+h3{ font-size:22px; margin-top:28px; }
+h4{ font-weight:400; color:var(--ink-soft); line-height:1.7; }
+
+/* =========================
+   Bloque Reservas
+   ========================= */
+.reservas{
+  background:var(--panel);
+  padding:36px 22px;
+  border-radius:22px;
+  max-width:900px;
+  margin:48px auto 0;
+  box-shadow:var(--shadow);
+}
+.reservas h2{
+  font-size:34px;
+  text-align:center;
+  margin-bottom:8px;
+}
+.reservas p{
+  text-align:center; color:var(--ink-soft);
+  max-width:700px; margin:0 auto 24px;
+}
+form{
+  display:grid; grid-template-columns:1fr 1fr; gap:16px;
+}
+label{
+  font-weight:600; margin-bottom:6px; display:block;
+}
+input,select,textarea{
+  width:100%; padding:11px 13px;
+  border:1px solid rgba(0,0,0,.18);
+  border-radius:12px; background:#fff; color:#1b110f;
+  font:inherit;
+}
+textarea{ min-height:100px; resize:vertical; }
+.full{ grid-column:1 / -1; }
+button{
+  background:var(--dark); color:#fff; border:0;
+  padding:12px 16px; border-radius:999px; cursor:pointer;
+  box-shadow:0 10px 18px rgba(0,0,0,.10);
+}
+button:hover{ filter:brightness(.95); }
+
+/* =========================
+   Footer
+   ========================= */
+footer{
+  background:var(--dark); color:#fff;
+  padding:30px 20px; margin-top:32px; text-align:center;
+}
+
+/* =========================
+   Responsive
+   ========================= */
+@media (max-width: 960px){
+  .grid2{ grid-template-columns:1fr; }
+  .reservas{ padding:26px 18px; }
+  .wrap .grid2 + .grid2 img,
+  .wrap .grid2 + .grid2 + .grid2 img{
+    height:260px; /* un poco más baja en mobile */
+  }
+}
+.grid2 img {
+  width: 100%;
+  height: 320px;        /* todas igual de altas */
+  object-fit: cover;    /* recorta sin deformar */
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* --- Imagen principal (fachada) más grande --- */
+.grid2:first-of-type img {
+  height: 450px;        /* más alta para destacar la portada */
+  object-fit: cover;
+}
+🌸 Qué hace:
+height: 320px → todas las fotos de tus secciones quedan del mismo alto.
+
+object-fit: cover → las recorta suavemente sin deformarlas (como Instagram).
+
+La primera imagen (fachada) queda más grande arriba.
+
+🧱 Si querés que todas (incluida la primera) sean iguales:
+Reemplazá lo anterior por esto:
+
+css
+Copiar código
+img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+
+
+
+
+
+
+
+
+
+
+

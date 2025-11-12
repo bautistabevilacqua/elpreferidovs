@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Reservas · El Preferido</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#c09b8c;        /* fondo marrón claro */
+      --panel:#e6c0ae;     /* panel rosado */
+      --ink:#1b110f;       /* texto */
+      --dark:#0f0b0a;      /* botones / footer */
+      --shadow:0 10px 25px rgba(0,0,0,.08);
+      --max:1200px;
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink)}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    h1,h2{font-family:"Playfair Display",serif}
+
+    /* Nav */
+    header{background:var(--bg);border-bottom:1px solid rgba(0,0,0,.1);position:sticky;top:0;z-index:10}
+    nav{max-width:var(--max);margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between}
+    nav a{color:var(--ink);text-decoration:none;margin:0 10px;font-weight:600}
+    nav a:hover{text-decoration:underline}
+    .btn{background:var(--dark);color:#fff;padding:9px 14px;border-radius:999px}
+
+    /* Page */
+    .wrap{max-width:var(--max);margin:auto;padding:40px 20px}
+    .board{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+    .title{font-size:42px;margin:0 0 8px}
+    .sub{opacity:.85;margin:0 0 18px}
+
+    /* Form */
+    form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .full{grid-column:1/-1}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    input,select,textarea{
+      width:100%;padding:12px 14px;border:1px solid rgba(0,0,0,.15);border-radius:12px;background:#fff;
+      font:inherit
+    }
+    textarea{min-height:110px;resize:vertical}
+    .actions{display:flex;gap:10px;margin-top:8px}
+    button{background:var(--dark);color:#fff;border:0;padding:12px 16px;border-radius:999px;cursor:pointer}
+    button:hover{opacity:.95}
+
+    footer{background:#0f0b0a;color:#fff;text-align:center;padding:28px 20px;margin-top:30px}
+    @media (max-width: 780px){ form{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <div style="font-family:'Playfair Display';font-size:26px;font-weight:700">El Preferido</div>
+    <div>
+      <a href="index.html">Inicio</a>
+      <a href="historia.html">Nuestra historia</a>
+      <a href="menu.html">Ver menú</a>
+      <a href="reservas.html" class="btn">Reservas</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="board">
+    <h1 class="title">Reserva</h1>
+    <p class="sub">Completá el formulario y te confirmamos por mail o WhatsApp.</p>
+
+    <!-- Campos según tu maqueta -->
+    <form id="formReserva">
+      <div class="full">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Tu nombre y apellido" required>
+      </div>
+
+      <div>
+        <label for="fecha">Fecha</label>
+        <input id="fecha" name="fecha" type="date" required>
+      </div>
+
+      <div>
+        <label for="hora">Horario</label>
+        <input id="hora" name="hora" type="time" required>
+      </div>
+
+      <div>
+        <label for="cantidad">Cantidad de personas</label>
+        <input id="cantidad" name="cantidad" type="number" min="1" max="12" placeholder="Ej: 2" required>
+      </div>
+
+      <div>
+        <label for="sector">Exterior o interior</label>
+        <select id="sector" name="sector" required>
+          <option value="" selected disabled>Elegí una opción</option>
+          <option>Interior</option>
+          <option>Exterior</option>
+          <option>Indistinto</option>
+        </select>
+      </div>
+
+      <!-- Campo opcional de contacto para confirmar -->
+      <div class="full">
+        <label for="contacto">Contacto (email o WhatsApp)</label>
+        <input id="contacto" name="contacto" type="text" placeholder="ejemplo@mail.com / +54 9 ...">
+      </div>
+
+      <div class="full">
+        <label for="nota">Notas</label>
+        <textarea id="nota" name="nota" placeholder="Aclaraciones: silla de bebé, aniversario, etc."></textarea>
+      </div>
+
+      <div class="actions full">
+        <button type="submit">Enviar reserva</button>
+        <button type="reset" style="background:#6b5f5a">Borrar</button>
+      </div>
+    </form>
+
+    <p id="ok" class="full" style="display:none;margin-top:14px;font-weight:600">¡Gracias! Tu solicitud fue enviada.</p>
+  </section>
+</main>
+
+<footer>© 2025 El Preferido · Palermo</footer>
+
+<script>
+  // Demo: mostrar confirmación sin backend
+  document.getElementById('formReserva').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('ok').style.display = 'block';
+    this.reset();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
